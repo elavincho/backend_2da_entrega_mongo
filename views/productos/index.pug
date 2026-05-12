@@ -11,14 +11,16 @@ block contenido
             thead
                 tr
                     //- th ID
-                    th N° Orden
-                    th Nombre
-                    th Categoría
-                    th Precio
-                    th Stock Actual
-                    th Stock Mínimo
-                    th Estado
-                    th Acciones
+                    th(style="text-align: center;") N° Orden
+                    th(style="text-align: center;") Nombre
+                    th(style="text-align: center;") Categoría
+                    th(style="text-align: center;") N° Lote
+                    th(style="text-align: center;") Vencimiento
+                    th(style="text-align: center;") Precio $
+                    th(style="text-align: center;") Stock Actual
+                    th(style="text-align: center;") Stock Mínimo
+                    th(style="text-align: center;") Estado
+                    th(style="text-align: center;") Acciones
             tbody
                 each prod in productos
                     tr
@@ -26,7 +28,9 @@ block contenido
                         td(style="text-align: center;")= prod.numeroOrden
                         td(style="white-space: normal; word-wrap: break-word; vertical-align: top;")= prod.nombre
                         td= prod.categoria
-                        td(style="text-align: right;") $ #{prod.precio}
+                        td=prod.numeroLote
+                        td=prod.vencimiento
+                        td(style="text-align: right;") #{prod.precio}
                         td(style="text-align: center;")= prod.stockActual
                         td(style="text-align: center;")= prod.stockMinimo
                         td
@@ -40,7 +44,7 @@ block contenido
                                 span(style="color: green; font-weight: bold; display:flex; text-align: center;") STOCK OK
                             
                         td
-                            div.acciones-container 
+                            div.acciones-container
                                 a(href=`/productos/editar/${prod.id}`) Editar
 
                                 form(action=`/productos/eliminar/${prod.id}`, method="POST" style="display:inline" onsubmit="return confirm('¿Está seguro que desea eliminar este producto?')")

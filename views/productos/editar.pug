@@ -27,6 +27,12 @@ block contenido
             label Precio:
             input(type="number" name="precio" step="0.01" value=producto.precio required)
         div
+            label N° Lote:
+            input(type="number" name="numeroLote" value=producto.numeroLote required)
+        div
+            label Vencimiento:
+            input(type="date" name="vencimiento" value=producto.vencimiento required)
+        div
             label Stock Actual:
             input(type="number" name="stockActual" value=producto.stockActual required)
         div

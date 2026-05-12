@@ -7,7 +7,16 @@ const productoController = {
       //const productos = await Producto.find().sort({ createdAt: -1 });
       const productos = await Producto.find().sort({ numeroOrden: 1 }); // Ordenar por número
 
-    //   Debug: verificar los valores de cada producto
+      const formatearFechaParaVista = (fecha) => {
+        if (!fecha) return "No definida";
+        const d = new Date(fecha);
+        const dia = String(d.getDate()).padStart(2, "0");
+        const mes = String(d.getMonth() + 1).padStart(2, "0");
+        const anio = d.getFullYear();
+        return `${dia}/${mes}/${anio}`;
+      };
+
+      //   Debug: verificar los valores de cada producto
       productos.forEach((prod) => {
         console.log(`Producto: ${prod.nombre}`);
         console.log(`  Stock Actual: ${prod.stockActual}`);
@@ -24,6 +33,8 @@ const productoController = {
           numeroOrden: prod.numeroOrden,
           nombre: prod.nombre,
           categoria: prod.categoria,
+          numeroLote: prod.numeroLote,
+          vencimiento: formatearFechaParaVista(prod.vencimiento),
           precio: prod.precio,
           stockActual: Number(prod.stockActual), // Asegurar que sea número
           stockMinimo: Number(prod.stockMinimo), // Asegurar que sea número
@@ -46,16 +57,33 @@ const productoController = {
   // Guardar nuevo producto
   async guardar(req, res) {
     try {
-      const { nombre, categoria, precio, stockActual, stockMinimo } = req.body;
+      const {
+        nombre,
+        categoria,
+        numeroLote,
+        vencimiento,
+        precio,
+        stockActual,
+        stockMinimo,
+      } = req.body;
 
       // Validar campos requeridos
-      if (!nombre || !categoria || !precio || !stockActual) {
+      if (
+        !nombre ||
+        !categoria ||
+        !numeroLote ||
+        !vencimiento ||
+        !precio ||
+        !stockActual
+      ) {
         return res.status(400).send("Todos los campos son requeridos");
       }
 
       const nuevoProducto = new Producto({
         nombre,
         categoria,
+        numeroLote,
+        vencimiento,
         precio: Number(precio),
         stockActual: Number(stockActual),
         stockMinimo: Number(stockMinimo),
@@ -79,6 +107,16 @@ const productoController = {
         return res.status(404).send("Producto no encontrado");
       }
 
+      const formatearFechaParaInput = (fecha) => {
+        if (!fecha) return "";
+        // Ajustar por zona horaria
+        const d = new Date(fecha);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      };
+
       res.render("productos/editar", {
         titulo: "Editar Producto",
         producto: {
@@ -86,6 +124,8 @@ const productoController = {
           numeroOrden: producto.numeroOrden,
           nombre: producto.nombre,
           categoria: producto.categoria,
+          numeroLote: producto.numeroLote,
+          vencimiento: formatearFechaParaInput(producto.vencimiento),
           precio: producto.precio,
           stockActual: producto.stockActual,
           stockMinimo: producto.stockMinimo,
@@ -100,11 +140,21 @@ const productoController = {
   // Actualizar producto
   async actualizar(req, res) {
     try {
-      const { nombre, categoria, precio, stockActual, stockMinimo } = req.body;
+      const {
+        nombre,
+        categoria,
+        numeroLote,
+        vencimiento,
+        precio,
+        stockActual,
+        stockMinimo,
+      } = req.body;
 
       const producto = await Producto.findByIdAndUpdate(req.params.id, {
         nombre,
         categoria,
+        numeroLote,
+        vencimiento,
         precio: Number(precio),
         stockActual: Number(stockActual),
         stockMinimo: Number(stockMinimo),

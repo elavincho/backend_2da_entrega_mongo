@@ -18,6 +18,14 @@ block contenido
                 option(value="Limpieza Industrial" selected=datos && datos.categoria === "Limpieza Industrial") Limpieza Industrial
                 option(value="Desinfección" selected=datos && datos.categoria === "Desinfección") Desinfección
                 option(value="Seguridad e Higiene" selected=datos && datos.categoria === "Seguridad e Higiene") Seguridad e Higiene
+        
+        div
+            label(for="numeroLote") N° Lote:
+            input(type="number" name="numeroLote", required=true, value=datos ? datos.numeroLote: '')
+
+        div
+            label(for="vencimiento") Vencimiento:
+            input(type="date" name="vencimiento", required=true, value=datos ? datos.vencimiento : '')
 
         div
             label(for="precio") Precio:

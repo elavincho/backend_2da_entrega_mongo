@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import Contador from './Contador.js';
 
 const productoSchema = new mongoose.Schema({
-    numeroOrden: {
+  numeroOrden: {
     type: Number,
     unique: true,
     index: true
@@ -13,6 +13,14 @@ const productoSchema = new mongoose.Schema({
   },
   categoria: {
     type: String,
+    required: true
+  },
+  numeroLote: {
+    type: Number,
+    required: true
+  },
+  vencimiento: {
+    type: Date,
     required: true
   },
   precio: {
